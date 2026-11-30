@@ -92,7 +92,7 @@ const CATEGORY_TC = {
   "Autoclave Accessories": "滅菌爐配件", "Syringes & Needles": "針筒及針咀", "Cotton Wool & Gauze": "棉花及紗布",
   "Accessories": "配件", "Disinfectant Solutions": "消毒藥水", "Gynecology": "婦科",
   "ECG Accessories": "心電圖配件", "Scalpel Blades & Sutures": "手術刀片及縫線", "I.V. Supplies": "靜脈輸液用品",
-  "Jelly": "啫喱", "Treatment Room Supplies": "治療室用品", "Catheters": "導管"
+  "Jelly": "啫喱", "Treatment Room Supplies": "治療室用品", "Catheters": "導管", "Home Care Products": "家居護理產品"
 }; /* first-pass translations: to be reviewed by a native reader */
 
 /* ---- helpers ---- */
@@ -308,7 +308,9 @@ function page(p, slug, i, mode) {
   const name = tc ? (p.name_tc || p.name_en) : p.name_en;
   const url = `${SITE}${pageUrl(slug, MODE)}`;
   const pr = priceParts(p);
-  const isEquipment = EQUIPMENT_CATEGORIES.has(p.category);
+  /* Equipment lead time depends on manufacturer stock. A product in a consumables category (e.g. a colposcope
+     under Diagnostic Supplies) can opt in with `"equipment": true`. */
+  const isEquipment = EQUIPMENT_CATEGORIES.has(p.category) || p.equipment === true;
   const packOptions = (p.variants && p.variants.length)
     ? p.variants.map(v => stripTags(v[0])).filter(Boolean).join(" · ") : "";
   /* Title: keep the full brand suffix when it fits in ~60 characters, otherwise use the short one.
