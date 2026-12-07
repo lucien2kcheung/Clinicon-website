@@ -1940,6 +1940,36 @@
       "source": "/zh/products/eos-disposalble-proctoscope",
       "destination": "/zh/products/eos-disposable-proctoscope",
       "permanent": true
+    },
+    {
+      "source": "/zh/products/product",
+      "destination": "/zh/products/biopsy-punch",
+      "permanent": true
+    },
+    {
+      "source": "/zh/products/bd",
+      "destination": "/zh/products/bd-spinal-needle",
+      "permanent": true
+    },
+    {
+      "source": "/zh/products/3m",
+      "destination": "/zh/products/3m-easy-tear-paper-tape",
+      "permanent": true
+    },
+    {
+      "source": "/zh/products/braun",
+      "destination": "/zh/products/braun-three-way-stopcock",
+      "permanent": true
+    },
+    {
+      "source": "/zh/products/terumo",
+      "destination": "/zh/products/terumo-hypodermic-needle",
+      "permanent": true
+    },
+    {
+      "source": "/zh/products/terumo-2",
+      "destination": "/zh/products/terumo-syringe-with-needle",
+      "permanent": true
     }
   ]
 }
