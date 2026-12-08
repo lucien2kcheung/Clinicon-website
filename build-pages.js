@@ -48,7 +48,10 @@ function localiseLd(ld, pairs, overrides, slug, label) {
     if (key === "inLanguage") return "zh-Hant-HK";
     if (key === "@id" || key === "url" || key === "item") {
       if (o === SITE + "/") return key === "item" ? SITE + "/zh" : o;     // breadcrumb Home -> Chinese home; shared @id stays
-      return o.replace(urlRe, SITE + "/zh/" + slug);
+      const own = o.replace(urlRe, SITE + "/zh/" + slug);
+      if (own !== o) return own;
+      const other = o.match(new RegExp("^" + SITE.replace(/[.]/g, "\\.") + "(\\/[^#?]*)([#?].*)?$"));   // another page with a Chinese twin
+      return other && ZH_SLUGS.has(other[1]) ? SITE + "/zh" + other[1] + (other[2] || "") : o;
     }
     if (TEXT_KEYS.has(key)) {
       const k = plain(o);
@@ -128,8 +131,11 @@ function build(page, lang) {
   /* 7. internal links on the Chinese page point at Chinese URLs (Terms has no Chinese twin) */
   if (!en) {
     html = html.replace(/href="\/(#[^"]*)?"/g, (_, h) => `href="/zh${h || ""}"`);
-    html = html.replace(/href="(\/(?:faq|services|how-to-order|clinic-packages))((?:#[^"]*)?)"/g,
+    /* any link to a page that has a Chinese twin (FAQ, services, guides/<topic> ...) goes to the twin */
+    html = html.replace(/href="(\/[^"#?]*?)\/?((?:[#?][^"]*)?)"/g,
       (m, p, h) => ZH_SLUGS.has(p) ? `href="/zh${p}${h}"` : m);
+    /* every product has a Chinese page */
+    html = html.replace(/href="\/products\/([^"]+)"/g, 'href="/zh/products/$1"');
     html = html.replace(/(<a href="\/terms-and-conditions"[^>]*>)([^<]*條款及細則)(<\/a>)/g, "$1$2（英文版）$3");
   }
   return html;
