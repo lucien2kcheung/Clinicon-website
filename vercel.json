@@ -1970,6 +1970,16 @@
       "source": "/zh/products/terumo-2",
       "destination": "/zh/products/terumo-syringe-with-needle",
       "permanent": true
+    },
+    {
+      "source": "/products/digital-blood-pressure-monitor-omron-hem-7156",
+      "destination": "/products/digital-blood-pressure-monitor-omron-hem-7142t2",
+      "permanent": true
+    },
+    {
+      "source": "/zh/products/digital-blood-pressure-monitor-omron-hem-7156",
+      "destination": "/zh/products/digital-blood-pressure-monitor-omron-hem-7142t2",
+      "permanent": true
     }
   ]
 }
