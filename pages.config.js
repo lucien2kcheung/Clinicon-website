@@ -65,6 +65,37 @@ module.exports = [
       }
     }
   },
+  /* Content Sharing guides (/guides and /guides/<topic>): source masters in src/pages/guides*. */
+  {
+    slug: "guides",
+    en: { desc: "Plain-language guides on blood pressure monitors, glucose meters, ventilators, vaccine fridges and autoclaves, including what Hong Kong authorities expect." },
+    zh: { title: "有用資訊分享：醫療設備選購及使用指南 | 健力醫療器材有限公司", desc: "以淺白文字介紹血壓計、血糖機、呼吸機、疫苗雪櫃及消毒爐的選購、使用及保養，並說明香港有關部門的要求，供診所及家庭參考。", ld: {} }
+  },
+  {
+    slug: "guides/blood-pressure-monitor",
+    en: { desc: "A plain-language guide to blood pressure monitors: types, how to measure at home, a buying checklist and Hong Kong rules on medical devices and mercury." },
+    zh: { title: "血壓計使用指南：種類及量度方法 | 健力醫療器材有限公司", desc: "血壓計入門指南：種類比較、家居正確量度步驟、選購清單，以及香港對醫療器械及含汞產品的相關規管，協助您安心選購及使用。", ld: {} }
+  },
+  {
+    slug: "guides/blood-glucose-meter",
+    en: { desc: "How blood glucose meters work, how to test correctly, what to check when choosing one, and Hong Kong guidance on medical devices and used lancets." },
+    zh: { title: "血糖機使用指南：原理及測試步驟 | 健力醫療器材有限公司", desc: "血糖機入門指南：量度原理、正確測試步驟、選購須知，以及香港對醫療器械及用過採血針的相關指引，協助糖尿病患者安全使用。", ld: {} }
+  },
+  {
+    slug: "guides/ventilator-cpap",
+    en: { desc: "CPAP, auto-CPAP and BiPAP explained: what these breathing machines do, how they are used at home and in clinics, what to watch for, and HK guidance." },
+    zh: { title: "呼吸機入門指南：CPAP 及 BiPAP | 健力醫療器材有限公司", desc: "認識 CPAP、自動 CPAP 及雙水平（BiPAP）呼吸機：用途、家居及診所的使用方法、清潔保養、注意事項，以及香港相關的規管和指引。", ld: {} }
+  },
+  {
+    slug: "guides/vaccine-fridge",
+    en: { desc: "Why vaccines need a 2–8°C fridge, what the Department of Health looks for, how to monitor and record temperatures, and how to maintain a vaccine fridge." },
+    zh: { title: "疫苗雪櫃使用指南：衞生署要求及溫度記錄 | 健力醫療器材有限公司", desc: "疫苗為何須存放於 2–8°C 雪櫃、衞生署的關注重點、如何監察及記錄溫度、使用與保養疫苗雪櫃，協助診所確保疫苗效力。", ld: {} }
+  },
+  {
+    slug: "guides/autoclave",
+    en: { desc: "Autoclave types (Class N, S, B), the daily workflow, indicators and spore tests to prove each cycle, maintenance and what Hong Kong clinics should check." },
+    zh: { title: "消毒爐使用指南：種類、操作及驗證 | 健力醫療器材有限公司", desc: "認識消毒爐 N、S、B 級分別、日常操作流程、化學及生物指示劑驗證、保養，以及香港診所須留意的法規與指引。", ld: {} }
+  },
   /* The Terms body exists in English only (the Chinese header/footer on the old page were the
      only Chinese). A Chinese legal text needs a proper translation, so this page stays English-only. */
   { slug: "terms-and-conditions", en: {}, zh: null }
